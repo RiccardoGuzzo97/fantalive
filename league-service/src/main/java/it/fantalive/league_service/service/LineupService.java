@@ -2,33 +2,39 @@ package it.fantalive.league_service.service;
 
 import it.fantalive.league_service.config.KafkaTopicConfig;
 import it.fantalive.league_service.event.LineupSubmitted;
-import it.fantalive.league_service.exception.EventPublishingException;
 import it.fantalive.league_service.exception.NotFoundException;
 import it.fantalive.league_service.model.FantaTeam;
 import it.fantalive.league_service.model.League;
 import it.fantalive.league_service.model.Lineup;
+import it.fantalive.league_service.outbox.OutboxEvent;
+import it.fantalive.league_service.outbox.OutboxRepository;
 import it.fantalive.league_service.repository.LineupRepository;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 @Service
 public class LineupService {
 
     private final LeagueService leagueService;
     private final LineupRepository repository;
-    private final KafkaTemplate<String, Object> kafkaTemplate;
+    private final OutboxRepository outboxRepository;
 
     public LineupService(LeagueService leagueService, LineupRepository repository,
-                         KafkaTemplate<String, Object> kafkaTemplate) {
+                         OutboxRepository outboxRepository) {
         this.leagueService = leagueService;
         this.repository = repository;
-        this.kafkaTemplate = kafkaTemplate;
+        this.outboxRepository = outboxRepository;
     }
 
+    /**
+     * Salva la formazione e l'evento da pubblicare in UN'UNICA transazione MongoDB.
+     * La pubblicazione su Kafka la fa OutboxPublisher, in un secondo momento:
+     * questo metodo non dipende più dalla disponibilità di Kafka.
+     */
+    @Transactional
     public Lineup submitLineup(String leagueId, String teamId, int matchday,
                                List<String> starters, List<String> bench) {
         League league = leagueService.getLeague(leagueId);
@@ -36,21 +42,12 @@ public class LineupService {
                 .orElseThrow(() -> new NotFoundException("Squadra non trovata: " + teamId));
 
         Lineup lineup = Lineup.create(leagueId, team, matchday, starters, bench);
-
-        // 1. Scrittura su MongoDB
         repository.save(lineup);
 
-        // 2. Scrittura su Kafka
-        //    ATTENZIONE: due scritture su due sistemi diversi, senza transazione comune.
-        //    Se la seconda fallisce, la prima resta. È il problema del "dual write".
         var event = new LineupSubmitted(UUID.randomUUID().toString(), leagueId, teamId,
                 team.name(), matchday, lineup.getStarters(), lineup.getSubmittedAt());
-        try {
-            kafkaTemplate.send(KafkaTopicConfig.LINEUP_EVENTS, leagueId, event)
-                    .get(10, TimeUnit.SECONDS);
-        } catch (Exception e) {
-            throw new EventPublishingException("Formazione salvata ma evento non pubblicato", e);
-        }
+        outboxRepository.save(
+                OutboxEvent.of(event.eventId(), KafkaTopicConfig.LINEUP_EVENTS, leagueId, event));
 
         return lineup;
     }

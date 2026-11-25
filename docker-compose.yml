@@ -45,15 +45,18 @@ services:
   mongodb:
     image: mongo:8.0
     container_name: mongodb
+    command: [ "--replSet", "rs0", "--bind_ip_all" ]
     ports:
-      - "27017:27017" # mongodb://localhost:27017 (senza autenticazione, solo per sviluppo locale)
+      - "27017:27017"
     volumes:
       - mongo-data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
+      test: [ "CMD", "mongosh", "--quiet", "--eval",
+              "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]}).ok }" ]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 10s
 
 volumes:
   kafka-data:

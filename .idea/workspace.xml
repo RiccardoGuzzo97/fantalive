@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b4376f1e-ac83-49b9-b2eb-865ed7e1c314" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/config/KafkaErrorHandlingConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/InvalidEventException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/ScoringRules.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/ScoringRules.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/scoring_service/ScoringServiceIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/scoring_service/ScoringServiceIntegrationTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/standings-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/standings-service/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/league-service/src/main/java/it/fantalive/league_service/service/LineupService.java" beforeDir="false" afterPath="$PROJECT_DIR$/league-service/src/main/java/it/fantalive/league_service/service/LineupService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,7 +118,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="Spring Boot.StandingsServiceApplication">
+  <component name="RunManager" selected="JUnit.OutboxPublisherTest">
     <configuration name="MatchSimulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="match-event-producer" />
       <extension name="coverage">
@@ -132,6 +129,21 @@
       </extension>
       <option name="PACKAGE_NAME" value="it.fantalive.match_event_producer.service" />
       <option name="MAIN_CLASS_NAME" value="it.fantalive.match_event_producer.service.MatchSimulatorTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="OutboxPublisherTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="league-service" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="it.fantalive.league_service.outbox.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="it.fantalive.league_service.outbox" />
+      <option name="MAIN_CLASS_NAME" value="it.fantalive.league_service.outbox.OutboxPublisherTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -152,12 +164,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="MatchEventProducerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
-      <module name="match-event-producer" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="it.fantalive.match_event_producer.MatchEventProducerApplication" />
+    <configuration name="LeagueServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
+      <module name="league-service" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="it.fantalive.league_service.LeagueServiceApplication" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="it.fantalive.match_event_producer.*" />
+          <option name="PATTERN" value="it.fantalive.league_service.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -187,10 +199,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.OutboxPublisherTest" />
+        <item itemvalue="Spring Boot.LeagueServiceApplication" />
         <item itemvalue="Spring Boot.ScoringServiceApplication" />
         <item itemvalue="JUnit.ScoringServiceIntegrationTest" />
         <item itemvalue="JUnit.MatchSimulatorTest" />
-        <item itemvalue="Spring Boot.MatchEventProducerApplication" />
       </list>
     </recent_temporary>
   </component>
