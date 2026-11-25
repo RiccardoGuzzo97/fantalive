@@ -4,8 +4,13 @@ import it.fantalive.scoring_service.event.*;
 import it.fantalive.scoring_service.model.PlayerMatchScore;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.clients.producer.KafkaProducer;
+import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.serialization.StringDeserializer;
+import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,11 +22,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.kafka.config.TopicBuilder;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.KafkaHeaders;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.mongodb.MongoDBContainer;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -61,6 +68,7 @@ class ScoringServiceIntegrationTest {
     }
 
     private static final Duration TIMEOUT = Duration.ofSeconds(20);
+    private static final String DLT = "match-events.DLT";
 
     @Autowired
     private KafkaTemplate<String, Object> kafkaTemplate;
@@ -101,28 +109,41 @@ class ScoringServiceIntegrationTest {
         kafkaTemplate.send("match-events", event.matchId(), event).get(10, TimeUnit.SECONDS);
     }
 
+    /** Invia una stringa grezza, senza passare dal serializzatore JSON: serve per la poison pill. */
+    private void sendRaw(String key, String value) throws Exception {
+        var props = Map.<String, Object>of(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, kafka.getBootstrapServers());
+        try (var producer = new KafkaProducer<>(props, new StringSerializer(), new StringSerializer())) {
+            producer.send(new ProducerRecord<>("match-events", key, value)).get(10, TimeUnit.SECONDS);
+        }
+    }
+
     private PlayerMatchScore score() {
         return mongoTemplate.findById("1:" + matchId + ":" + playerId, PlayerMatchScore.class);
     }
 
-    /** Legge dal topic player-scores gli snapshot di questo giocatore (chiave = playerId). */
-    private List<String> playerScoreSnapshots(int expectedAtLeast) {
-        var snapshots = new ArrayList<String>();
+    /** Legge da un topic i messaggi con la chiave indicata, finché ne trova almeno expectedAtLeast. */
+    private List<ConsumerRecord<String, String>> readRecords(String topic, String key, int expectedAtLeast) {
+        var found = new ArrayList<ConsumerRecord<String, String>>();
         var props = Map.<String, Object>of(
                 ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, kafka.getBootstrapServers(),
                 ConsumerConfig.GROUP_ID_CONFIG, "test-" + UUID.randomUUID(),
                 ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
 
         try (var consumer = new KafkaConsumer<>(props, new StringDeserializer(), new StringDeserializer())) {
-            consumer.subscribe(List.of("player-scores"));
+            consumer.subscribe(List.of(topic));
             await().atMost(TIMEOUT).until(() -> {
                 consumer.poll(Duration.ofMillis(500)).forEach(r -> {
-                    if (playerId.equals(r.key())) snapshots.add(r.value());
+                    if (key.equals(r.key())) found.add(r);
                 });
-                return snapshots.size() >= expectedAtLeast;
+                return found.size() >= expectedAtLeast;
             });
         }
-        return snapshots;
+        return found;
+    }
+
+    private static String header(ConsumerRecord<String, String> record, String name) {
+        var h = record.headers().lastHeader(name);
+        return h == null ? null : new String(h.value(), StandardCharsets.UTF_8);
     }
 
     // --- Test ---
@@ -162,7 +183,7 @@ class ScoringServiceIntegrationTest {
         assertThat(s.getProcessedEventIds()).containsExactlyInAnyOrder("goal-1", "assist-1");
 
         // Tre eventi in ingresso = tre snapshot in uscita, compreso quello del duplicato
-        assertThat(playerScoreSnapshots(3)).hasSizeGreaterThanOrEqualTo(3);
+        assertThat(readRecords("player-scores", playerId, 3)).hasSizeGreaterThanOrEqualTo(3);
     }
 
     @Test
@@ -179,18 +200,19 @@ class ScoringServiceIntegrationTest {
             assertThat(s.getFantavoto()).isEqualTo(9.5);    // 7 + 3 - 0.5
         });
 
-        var snapshots = playerScoreSnapshots(3);
-        var last = snapshots.getLast();
+        var snapshots = readRecords("player-scores", playerId, 3);
+        var last = snapshots.getLast().value();
         assertThat(last).contains("\"fantavoto\":9.5");
         assertThat(last).contains("\"version\":3");
     }
 
     @Test
-    @DisplayName("Un evento non valido non blocca il consumer: gli eventi successivi vengono elaborati")
-    void invalidEventDoesNotBlockConsumer() throws Exception {
-        send(rating("bad-rating", 15.0));   // voto fuori intervallo: ScoringRules lancia eccezione
+    @DisplayName("Un evento non valido finisce nel DLT, senza bloccare gli eventi successivi")
+    void invalidEventGoesToDeadLetterTopic() throws Exception {
+        send(rating("bad-rating", 15.0));   // voto fuori intervallo: InvalidEventException
         send(goal("goal-1"));                // evento valido subito dopo
 
+        // Il consumer non si blocca: il gol successivo viene elaborato
         await().atMost(TIMEOUT).untilAsserted(() -> {
             var s = score();
             assertThat(s).isNotNull();
@@ -200,5 +222,31 @@ class ScoringServiceIntegrationTest {
         var s = score();
         assertThat(s.getRating()).isNull();                       // il voto non valido non è stato applicato
         assertThat(s.getProcessedEventIds()).containsExactly("goal-1");
+
+        // L'evento non valido è conservato nel DLT, con il motivo del fallimento
+        var dead = readRecords(DLT, matchId, 1).getFirst();
+        assertThat(dead.value()).contains("\"eventId\":\"bad-rating\"");
+        assertThat(header(dead, KafkaHeaders.DLT_ORIGINAL_TOPIC)).isEqualTo("match-events");
+        assertThat(header(dead, KafkaHeaders.DLT_EXCEPTION_STACKTRACE)).contains("Voto non valido");
+    }
+
+    @Test
+    @DisplayName("Un messaggio illeggibile (poison pill) finisce nel DLT con i byte originali")
+    void poisonPillGoesToDeadLetterTopic() throws Exception {
+        String garbage = "{ questo non è JSON valido";
+        sendRaw(matchId, garbage);
+        send(goal("goal-1"));                // evento valido subito dopo
+
+        // Il consumer non si blocca sulla poison pill
+        await().atMost(TIMEOUT).untilAsserted(() -> {
+            var s = score();
+            assertThat(s).isNotNull();
+            assertThat(s.getGoals()).isEqualTo(1);
+        });
+
+        // Nel DLT c'è il messaggio originale, identico byte per byte
+        var dead = readRecords(DLT, matchId, 1).getFirst();
+        assertThat(dead.value()).isEqualTo(garbage);
+        assertThat(header(dead, KafkaHeaders.DLT_ORIGINAL_TOPIC)).isEqualTo("match-events");
     }
 }

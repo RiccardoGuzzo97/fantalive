@@ -23,7 +23,7 @@ public final class ScoringRules {
             case CardGiven c -> new ScoreChange(0, 0, 0, 1, RED_CARD_MALUS, null);
             case PlayerRated r -> {
                 if (r.rating() < MIN_RATING || r.rating() > MAX_RATING) {
-                    throw new IllegalArgumentException(
+                    throw new InvalidEventException(
                             "Voto non valido per " + r.playerName() + ": " + r.rating());
                 }
                 yield new ScoreChange(0, 0, 0, 0, 0.0, r.rating());

@@ -5,25 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b4376f1e-ac83-49b9-b2eb-865ed7e1c314" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/config/KafkaErrorHandlingConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/InvalidEventException.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/ScoringServiceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/ScoringServiceApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/config/KafkaTopicConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/config/KafkaTopicConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/ScoreChange.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/ScoreChange.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/ScoringRules.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/domain/ScoringRules.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/AssistMade.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/AssistMade.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/CardGiven.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/CardGiven.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/GoalScored.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/GoalScored.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/MatchEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/MatchEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/PlayerRated.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/PlayerRated.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/PlayerScoreUpdated.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/event/PlayerScoreUpdated.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/listener/MatchEventListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/listener/MatchEventListener.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/model/PlayerMatchScore.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/model/PlayerMatchScore.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/repository/PlayerMatchScoreRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/repository/PlayerMatchScoreRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/service/ScorePublisher.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/service/ScorePublisher.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/service/ScoringService.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/main/java/it/fantalive/scoring_service/service/ScoringService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/match_event_producer/ScoringServiceApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/scoring_service/ScoringServiceApplicationTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/match_event_producer/domain/ScoringRulesTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/scoring_service/domain/ScoringRulesTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/scoring_service/ScoringServiceIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/scoring-service/src/test/java/it/fantalive/scoring_service/ScoringServiceIntegrationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/standings-service/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/standings-service/src/main/resources/application.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,44 +46,46 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;JUnit.LeagueTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.LineupTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.MatchSimulatorTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ScoringRulesTest.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.fantalive [clean,install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.league-service [clean,install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.match-event-producer [clean,install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.scoring-service [clean,install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.standings-service [clean,install].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Spring Boot.LeagueServiceApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.MatchEventProducerApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.ScoringServiceApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Spring Boot.StandingsServiceApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/ricca/Documents/GitHub/fantalive&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;run.configurations.included.in.services&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.annotationProcessors&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "JUnit.LeagueTest.executor": "Run",
+    "JUnit.LineupTest.executor": "Run",
+    "JUnit.MatchSimulatorTest.executor": "Run",
+    "JUnit.ScoringRulesTest.executor": "Run",
+    "JUnit.ScoringServiceIntegrationTest.executor": "Run",
+    "Maven.fantalive [clean,install].executor": "Run",
+    "Maven.league-service [clean,install].executor": "Run",
+    "Maven.match-event-producer [clean,install].executor": "Run",
+    "Maven.scoring-service [clean,install].executor": "Run",
+    "Maven.standings-service [clean,install].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.LeagueServiceApplication.executor": "Run",
+    "Spring Boot.MatchEventProducerApplication.executor": "Run",
+    "Spring Boot.ScoringServiceApplication (1).executor": "Run",
+    "Spring Boot.ScoringServiceApplication.executor": "Run",
+    "Spring Boot.StandingsServiceApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/ricca/Documents/GitHub/fantalive",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "reference.projectsettings.compiler.annotationProcessors"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\ricca\Documents\GitHub\fantalive" />
@@ -105,6 +94,7 @@
       <recent name="C:\Users\ricca\Documents\GitHub\fantalive" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="it.fantalive.scoring_service" />
       <recent name="it.fantalive.league_service.model" />
     </key>
   </component>
@@ -122,9 +112,8 @@
         <entry key="SpringBootApplicationConfigurationType">
           <value>
             <map>
-              <entry key="LeagueServiceApplication" value="STOPPED" />
               <entry key="MatchEventProducerApplication" value="STOPPED" />
-              <entry key="ScoringServiceApplication" value="FAILED" />
+              <entry key="ScoringServiceApplication" value="STOPPED" />
               <entry key="StandingsServiceApplication" value="STOPPED" />
             </map>
           </value>
@@ -132,7 +121,7 @@
       </map>
     </option>
   </component>
-  <component name="RunManager" selected="JUnit.ScoringServiceIntegrationTest">
+  <component name="RunManager" selected="Spring Boot.StandingsServiceApplication">
     <configuration name="MatchSimulatorTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="match-event-producer" />
       <extension name="coverage">
@@ -163,19 +152,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="LeagueServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
-      <module name="league-service" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="it.fantalive.league_service.LeagueServiceApplication" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="it.fantalive.league_service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="MatchEventProducerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <module name="match-event-producer" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="it.fantalive.match_event_producer.MatchEventProducerApplication" />
@@ -191,10 +167,10 @@
     </configuration>
     <configuration name="ScoringServiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
       <module name="scoring-service" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="it.fantalive.match_event_producer.ScoringServiceApplication" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="it.fantalive.scoring_service.ScoringServiceApplication" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="it.fantalive.match_event_producer.*" />
+          <option name="PATTERN" value="it.fantalive.scoring_service.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -211,11 +187,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Spring Boot.ScoringServiceApplication" />
         <item itemvalue="JUnit.ScoringServiceIntegrationTest" />
         <item itemvalue="JUnit.MatchSimulatorTest" />
-        <item itemvalue="Spring Boot.ScoringServiceApplication" />
         <item itemvalue="Spring Boot.MatchEventProducerApplication" />
-        <item itemvalue="Spring Boot.LeagueServiceApplication" />
       </list>
     </recent_temporary>
   </component>
