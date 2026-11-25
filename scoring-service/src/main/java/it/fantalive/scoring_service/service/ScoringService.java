@@ -1,9 +1,9 @@
-package it.fantalive.match_event_producer.service;
+package it.fantalive.scoring_service.service;
 
-import it.fantalive.match_event_producer.domain.ScoreChange;
-import it.fantalive.match_event_producer.domain.ScoringRules;
-import it.fantalive.match_event_producer.event.*;
-import it.fantalive.match_event_producer.model.PlayerMatchScore;
+import it.fantalive.scoring_service.domain.ScoreChange;
+import it.fantalive.scoring_service.domain.ScoringRules;
+import it.fantalive.scoring_service.event.*;
+import it.fantalive.scoring_service.model.PlayerMatchScore;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;

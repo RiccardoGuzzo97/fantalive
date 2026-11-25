@@ -1,4 +1,4 @@
-package it.fantalive.match_event_producer.event;
+package it.fantalive.scoring_service.event;
 
 import java.time.Instant;
 

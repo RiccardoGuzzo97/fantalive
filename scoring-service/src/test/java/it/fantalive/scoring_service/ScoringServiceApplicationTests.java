@@ -1,4 +1,4 @@
-package it.fantalive.match_event_producer;
+package it.fantalive.scoring_service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,6 +1,6 @@
-package it.fantalive.match_event_producer.domain;
+package it.fantalive.scoring_service.domain;
 
-import it.fantalive.match_event_producer.event.*;
+import it.fantalive.scoring_service.event.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

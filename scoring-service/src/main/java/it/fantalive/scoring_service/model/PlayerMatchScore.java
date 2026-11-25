@@ -1,6 +1,6 @@
-package it.fantalive.match_event_producer.model;
+package it.fantalive.scoring_service.model;
 
-import it.fantalive.match_event_producer.domain.ScoringRules;
+import it.fantalive.scoring_service.domain.ScoringRules;
 import lombok.Getter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
