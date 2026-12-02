@@ -1,0 +1,30 @@
+# Build Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse / VS Code (se qualcuno apre il progetto con altri IDE)
+.classpath
+.project
+.settings/
+.vscode/
+
+# Log e file temporanei
+*.log
+logs/
+*.tmp
+
+# Variabili d'ambiente e segreti
+.env
+*.env
+!.env.example
+
+# File di sistema
+.DS_Store
+Thumbs.db
